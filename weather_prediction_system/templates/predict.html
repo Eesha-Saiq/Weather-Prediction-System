@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Weather{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-chart-line"></i> Weather Prediction</h4>
+                <small>Enter current weather conditions</small>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="city" class="form-label">
+                            <i class="fas fa-city"></i> Select City
+                        </label>
+                        <select class="form-select" id="city" name="city" required>
+                            <option value="Lahore">🏙️ Lahore</option>
+                            <option value="Karachi">🌊 Karachi</option>
+                            <option value="Islamabad">🏔️ Islamabad</option>
+                            <option value="Peshawar">🏞️ Peshawar</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="temp_yesterday" class="form-label">
+                            <i class="fas fa-thermometer-half"></i> Yesterday's Temperature (°C)
+                        </label>
+                        <input type="number" step="0.1" class="form-control" id="temp_yesterday" 
+                               name="temp_yesterday" value="25" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="humidity" class="form-label">
+                            <i class="fas fa-tint"></i> Current Humidity (%)
+                        </label>
+                        <input type="number" step="1" class="form-control" id="humidity" 
+                               name="humidity" value="60" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="windspeed" class="form-label">
+                            <i class="fas fa-wind"></i> Wind Speed (km/h)
+                        </label>
+                        <input type="number" step="0.1" class="form-control" id="windspeed" 
+                               name="windspeed" value="10" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="pressure" class="form-label">
+                            <i class="fas fa-gauge-high"></i> Atmospheric Pressure (hPa)
+                        </label>
+                        <input type="number" step="0.1" class="form-control" id="pressure" 
+                               name="pressure" value="1013" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-cloud-sun"></i> Predict Tomorrow's Weather
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if prediction %}
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-check-circle"></i> Prediction Results</h4>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h5>Predicted Temperature</h5>
+                                <h2 class="text-danger display-4">{{ prediction.temp }}°C</h2>
+                                <small>Tomorrow's maximum temperature</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h5>Rain Probability</h5>
+                                <h2 class="text-info display-4">{{ prediction.rain_prob }}%</h2>
+                                <small>Chance of precipitation</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info text-center mt-3">
+                    <h3>{{ prediction.condition }} {{ prediction.icon }}</h3>
+                    <p class="mb-0">Based on machine learning model predictions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

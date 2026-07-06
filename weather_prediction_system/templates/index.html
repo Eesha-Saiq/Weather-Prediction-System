@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Weather Prediction System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto text-center">
+        <h1 class="display-4 mb-4">
+            <i class="fas fa-cloud-sun-rain"></i> Pakistan Weather Prediction System
+        </h1>
+        <p class="lead">Advanced Machine Learning based weather forecasting for major Pakistani cities</p>
+        <hr class="my-4">
+        <p>🌍 Supporting Lahore, Karachi, Islamabad & Peshawar | 📊 3 Years of Historical Data</p>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-thermometer-half fa-4x text-danger mb-3"></i>
+                <h5 class="card-title">Temperature Prediction</h5>
+                <p class="card-text">Predict tomorrow's maximum temperature using XGBoost (MAE: ±2.8°C)</p>
+                <a href="{{ url_for('predict') }}" class="btn btn-primary">
+                    <i class="fas fa-arrow-right"></i> Try Now
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-cloud-rain fa-4x text-info mb-3"></i>
+                <h5 class="card-title">Rain Prediction</h5>
+                <p class="card-text">Get rainfall probability with Random Forest (85% accuracy)</p>
+                <a href="{{ url_for('predict') }}" class="btn btn-info">
+                    <i class="fas fa-arrow-right"></i> Try Now
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-calendar-week fa-4x text-success mb-3"></i>
+                <h5 class="card-title">5-Day Forecast</h5>
+                <p class="card-text">Plan ahead with detailed 5-day weather forecast</p>
+                <a href="{{ url_for('forecast') }}" class="btn btn-success">
+                    <i class="fas fa-arrow-right"></i> View Forecast
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-chart-line fa-4x text-warning mb-3"></i>
+                <h5 class="card-title">Data Analysis</h5>
+                <p class="card-text">Explore historical weather patterns and trends</p>
+                <a href="{{ url_for('analysis') }}" class="btn btn-warning">
+                    <i class="fas fa-arrow-right"></i> Explore
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-simple"></i> Model Performance</h5>
+            </div>
+            <div class="card-body">
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" style="width: 85%">Rain Model: 85%</div>
+                </div>
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-danger" style="width: 92%">Temp Model: 92% R²</div>
+                </div>
+                <p class="mt-3"><i class="fas fa-check-circle text-success"></i> Trained on 3 years of data</p>
+                <p><i class="fas fa-check-circle text-success"></i> Tested on 20% holdout data</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-city"></i> Supported Cities</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><i class="fas fa-map-marker-alt text-danger"></i> <strong>Lahore</strong> - 31.5497°N, 74.3436°E</p>
+                        <p><i class="fas fa-map-marker-alt text-primary"></i> <strong>Karachi</strong> - 24.8607°N, 67.0011°E</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><i class="fas fa-map-marker-alt text-success"></i> <strong>Islamabad</strong> - 33.6844°N, 73.0479°E</p>
+                        <p><i class="fas fa-map-marker-alt text-warning"></i> <strong>Peshawar</strong> - 34.0151°N, 71.5249°E</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

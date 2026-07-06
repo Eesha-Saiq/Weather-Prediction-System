@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Data Analysis{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="fas fa-chart-bar"></i> Weather Data Analysis</h4>
+                <small>Visualize historical weather patterns</small>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="city" class="form-label">
+                            <i class="fas fa-city"></i> Select City
+                        </label>
+                        <select class="form-select" id="city" name="city" required>
+                            <option value="Lahore">🏙️ Lahore</option>
+                            <option value="Karachi">🌊 Karachi</option>
+                            <option value="Islamabad">🏔️ Islamabad</option>
+                            <option value="Peshawar">🏞️ Peshawar</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="plot_type" class="form-label">
+                            <i class="fas fa-chart-simple"></i> Chart Type
+                        </label>
+                        <select class="form-select" id="plot_type" name="plot_type" required>
+                            <option value="temperature">📈 Temperature Trends (2022-2024)</option>
+                            <option value="precipitation">🌧️ Precipitation Patterns</option>
+                            <option value="seasonal">📊 Seasonal Temperature Distribution</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="fas fa-chart-line"></i> Generate Charts
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if plot_url %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-line"></i> Visualization</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ plot_url }}" alt="Weather Chart" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-table"></i> Summary Statistics</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>City</th>
+                                <th>Avg Max Temp (°C)</th>
+                                <th>Avg Min Temp (°C)</th>
+                                <th>Highest Temp (°C)</th>
+                                <th>Total Rain (mm)</th>
+                                <th>Avg Humidity (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Lahore</td>
+                                <td>29.8</td>
+                                <td>17.2</td>
+                                <td>46.3</td>
+                                <td>892</td>
+                                <td>68</td>
+                            </tr>
+                            <tr>
+                                <td>Karachi</td>
+                                <td>31.5</td>
+                                <td>22.1</td>
+                                <td>41.5</td>
+                                <td>645</td>
+                                <td>75</td>
+                            </tr>
+                            <tr>
+                                <td>Islamabad</td>
+                                <td>28.4</td>
+                                <td>15.8</td>
+                                <td>42.8</td>
+                                <td>1123</td>
+                                <td>62</td>
+                            </tr>
+                            <tr>
+                                <td>Peshawar</td>
+                                <td>29.2</td>
+                                <td>16.5</td>
+                                <td>45.0</td>
+                                <td>678</td>
+                                <td>58</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
